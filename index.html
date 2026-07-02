@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Planner - Explore India</title>
+    <!-- Google Font & Styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">🇮🇳</div>
+                <div class="logo-text">TravelPlanner</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" id="nav-dashboard">
+                    <a data-section="dashboard">📊 Dashboard</a>
+                </li>
+                <li class="nav-item" id="nav-planner">
+                    <a data-section="planner">✈️ Plan a Trip</a>
+                </li>
+                <li class="nav-item" id="nav-itinerary">
+                    <a data-section="itinerary">🗺️ Smart Itinerary</a>
+                </li>
+                <li class="nav-item" id="nav-hotels">
+                    <a data-section="hotels">🏨 Hotels</a>
+                </li>
+                <li class="nav-item" id="nav-attractions">
+                    <a data-section="attractions">🎡 Attractions</a>
+                </li>
+                <li class="nav-item" id="nav-expense">
+                    <a data-section="expense">🪙 Expense Tracker</a>
+                </li>
+                <li class="nav-item" id="nav-journal">
+                    <a data-section="journal">📸 Travel Journal</a>
+                </li>
+                <li class="nav-item" id="nav-favorites">
+                    <a data-section="favorites">🧡 Saved Places</a>
+                </li>
+                <li class="nav-item" id="nav-admin" style="display: none;">
+                    <a data-section="admin">⚙️ Admin Console</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="user-profile-badge" onclick="navigateTo('journal')">
+                    <img class="user-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="current-user-name">Aarav Sharma</span>
+                        <span class="user-role" id="current-user-role">Traveler</span>
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-wrapper">
+            
+            <!-- Top Action Header -->
+            <header class="top-header">
+                <div>
+                    <h1 class="page-title">Bharat Yatra Planner</h1>
+                    <p style="font-size:14px; color:var(--text-secondary);">Premium AI travel itineraries & expense manager</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="theme-toggle">🌙 Dark Mode</button>
+                    <button class="btn btn-accent" id="role-toggle-btn">🛠️ Switch to Admin</button>
+                </div>
+            </header>
+
+            <!-- ================= VIEW 1: TRAVELER DASHBOARD ================= -->
+            <section class="view-section active" id="dashboard">
+                
+                <!-- Metrics Grid -->
+                <div class="dashboard-grid">
+                    <div class="glass-panel metric-card">
+                        <div class="metric-details">
+                            <span class="metric-title">Active Destination</span>
+                            <span class="metric-value" id="dash-trip-dest">Munnar</span>
+                            <span style="font-size: 12px; color: var(--text-muted);" id="dash-trip-dates">12/10/2026 - 15/10/2026</span>
+                        </div>
+                        <div class="metric-icon icon-blue">🇮🇳</div>
+                    </div>
+                    <div class="glass-panel metric-card">
+                        <div class="metric-details">
+                            <span class="metric-title">Total Allocated Budget</span>
+                            <span class="metric-value" id="dash-total-budget">₹25,000</span>
+                        </div>
+                        <div class="metric-icon icon-green">₹</div>
+                    </div>
+                    <div class="glass-panel metric-card">
+                        <div class="metric-details">
+                            <span class="metric-title">Current Expenses</span>
+                            <span class="metric-value" id="dash-total-spent">₹18,300</span>
+                        </div>
+                        <div class="metric-icon icon-red">📉</div>
+                    </div>
+                    <div class="glass-panel metric-card">
+                        <div class="metric-details">
+                            <span class="metric-title">Remaining Balance</span>
+                            <span class="metric-value" id="dash-remaining-budget" style="color:var(--success);">₹6,700</span>
+                        </div>
+                        <div class="metric-icon icon-orange">🪙</div>
+                    </div>
+                </div>
+
+                <!-- Main Layout Split -->
+                <div class="sections-grid">
+                    <div>
+                        <!-- Next up Schedule -->
+                        <div class="glass-panel section-card">
+                            <div class="section-header">
+                                <h2 class="section-title">Today's Schedule</h2>
+                                <button class="btn btn-primary" onclick="navigateTo('itinerary')">View Full Itinerary</button>
+                            </div>
+                            <div id="dash-mini-itinerary">
+                                <!-- Generated list injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Travel Statistics widget -->
+                        <div class="glass-panel section-card" style="padding: 24px;">
+                            <h2 class="section-title" style="margin-bottom:16px;">Travel Statistics</h2>
+                            <div style="display:flex; justify-content:space-around; align-items:center; text-align:center; padding:12px;">
+                                <div>
+                                    <div style="font-size:24px; font-weight:700;" id="stat-total-trips">2</div>
+                                    <div style="font-size:12px; color:var(--text-secondary);">Total Trips Planned</div>
+                                </div>
+                                <div style="width: 1px; height: 40px; background: var(--glass-border);"></div>
+                                <div>
+                                    <div style="font-size:24px; font-weight:700;" id="stat-all-expenses">₹42,800</div>
+                                    <div style="font-size:12px; color:var(--text-secondary);">All-Time Expense Logs</div>
+                                </div>
+                                <div style="width: 1px; height: 40px; background: var(--glass-border);"></div>
+                                <div>
+                                    <div style="font-size:24px; font-weight:700; color: var(--accent);">India</div>
+                                    <div style="font-size:12px; color:var(--text-secondary);">Travel Zone</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Live Weather -->
+                        <div class="glass-panel section-card weather-widget">
+                            <div>
+                                <h3 style="font-size:14px; color:var(--text-muted); font-weight:500;">Local Weather</h3>
+                                <h2 class="section-title" id="dash-weather-city">Munnar</h2>
+                                <div style="font-size: 24px; font-weight:700; margin-top:8px; color:var(--primary);" id="dash-weather-temp">20°C - Misty</div>
+                            </div>
+                            <div style="font-size:42px;">☁️</div>
+                        </div>
+
+                        <!-- Recent Expense mini-log -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="font-size:16px; margin-bottom:12px;">Recent Expenses</h2>
+                            <div id="dash-recent-expenses">
+                                <!-- list injected -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 2: TRIP PLANNER WIZARD ================= -->
+            <section class="view-section" id="planner">
+                <div class="glass-panel section-card planner-wizard">
+                    
+                    <div class="wizard-steps">
+                        <div class="wizard-step active">1</div>
+                        <div class="wizard-step">2</div>
+                        <div class="wizard-step">3</div>
+                    </div>
+
+                    <form id="wizard-form">
+                        
+                        <!-- Step 1: Destination Selection -->
+                        <div class="wizard-step-container" id="wizard-step-1">
+                            <h2 class="section-title" style="margin-bottom: 20px;">Where are you traveling in India?</h2>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="wiz-source">Source City (Starting Point)</label>
+                                <input type="text" class="form-control" id="wiz-source" placeholder="e.g. Bengaluru, Mumbai, Delhi" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="wiz-dest">Destination City</label>
+                                <select class="form-control" id="wiz-dest">
+                                    <option value="Munnar">Munnar, Kerala (Tea Hills & Nature)</option>
+                                    <option value="Coorg">Coorg, Karnataka (Coffee Plantations & Waterfalls)</option>
+                                    <option value="Goa">Goa (Golden Beaches & Heritage)</option>
+                                    <option value="Udaipur">Udaipur, Rajasthan (Palaces & Lakes)</option>
+                                </select>
+                            </div>
+
+                            <div style="text-align: right; margin-top: 30px;">
+                                <button type="button" class="btn btn-primary" onclick="nextWizardStep(2)">Continue &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Trip Parameters -->
+                        <div class="wizard-step-container" id="wizard-step-2" style="display: none;">
+                            <h2 class="section-title" style="margin-bottom: 20px;">Dates, Travelers & Budget</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="wiz-start">Travel Date</label>
+                                    <input type="date" class="form-control" id="wiz-start" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="wiz-end">Return Date</label>
+                                    <input type="date" class="form-control" id="wiz-end" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="wiz-budget">Trip Budget (₹ INR)</label>
+                                    <input type="number" class="form-control" id="wiz-budget" value="25000" min="5000" step="1000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="wiz-travelers">Number of Travelers</label>
+                                    <input type="number" class="form-control" id="wiz-travelers" value="1" min="1" required>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                                <button type="button" class="btn btn-secondary" onclick="prevWizardStep(1)">&larr; Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextWizardStep(3)">Continue &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Style and Interests -->
+                        <div class="wizard-step-container" id="wizard-step-3" style="display: none;">
+                            <h2 class="section-title" style="margin-bottom: 20px;">Travel Style & Interests</h2>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Travel Style</label>
+                                <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;">
+                                    <label><input type="radio" name="style" value="Adventure"> Adventure</label>
+                                    <label><input type="radio" name="style" value="Relaxed" checked> Relaxed</label>
+                                    <label><input type="radio" name="style" value="Heritage"> Cultural / Heritage</label>
+                                    <label><input type="radio" name="style" value="Budget"> Backpacker Budget</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Interests (Select all that apply)</label>
+                                <div class="options-grid">
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Beaches">
+                                        <div class="option-card">🏖️ Beaches</div>
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Hill Stations" checked>
+                                        <div class="option-card">⛰️ Hill Stations</div>
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Nature" checked>
+                                        <div class="option-card">🌿 Nature</div>
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Spiritual">
+                                        <div class="option-card">🛕 Spiritual</div>
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Wildlife">
+                                        <div class="option-card">🐆 Wildlife</div>
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="option-checkbox" name="interests" value="Heritage">
+                                        <div class="option-card">🏰 Heritage</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                                <button type="button" class="btn btn-secondary" onclick="prevWizardStep(2)">&larr; Back</button>
+                                <button type="submit" class="btn btn-accent">Generate AI Itinerary 🗺️</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 3: SMART DAY-WISE ITINERARY ================= -->
+            <section class="view-section" id="itinerary">
+                <div class="sections-grid">
+                    <div>
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" id="itinerary-title-heading">Itinerary: Bengaluru to Munnar</h2>
+                            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;" id="itinerary-meta-details">Dates: 12/10/2026 - 15/10/2026</p>
+                            
+                            <!-- Day timeline -->
+                            <div class="itinerary-timeline" id="itinerary-days-container">
+                                <!-- Loaded dynamically via app.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Budget Metrics summary -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="font-size: 16px; margin-bottom: 16px;">Itinerary Cost Summary</h2>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                                <span>Planned Budget:</span>
+                                <span style="font-weight:600;" id="itinerary-card-budget">₹25,000</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                                <span>Estimated Expenses:</span>
+                                <span style="font-weight:600; color:var(--primary);" id="itinerary-card-est">₹18,900</span>
+                            </div>
+                            <p style="font-size: 11px; color:var(--text-muted); border-top:1px solid var(--glass-border); padding-top:12px;">
+                                *Estimate includes standard hotel rates and average entry fees. Manage exact expenses in the Expense Tracker.
+                            </p>
+                        </div>
+
+                        <!-- Route Map -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="font-size: 16px; margin-bottom: 12px;">Interactive Travel Map</h2>
+                            <div class="map-canvas-mock" id="itinerary-map">
+                                <!-- Marker map mock -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 4: RECOMMENDED HOTELS ================= -->
+            <section class="view-section" id="hotels">
+                <div class="filters-bar hotels-filters">
+                    <button class="filter-btn active" data-filter="All" onclick="renderHotelsList('All')">All Hotels</button>
+                    <button class="filter-btn" data-filter="Luxury" onclick="renderHotelsList('Luxury')">💎 Luxury Resorts</button>
+                    <button class="filter-btn" data-filter="Budget" onclick="renderHotelsList('Budget')">🪙 Budget Stay</button>
+                    <button class="filter-btn" data-filter="Family" onclick="renderHotelsList('Family')">👨‍👩‍👧 Family Friendly</button>
+                </div>
+
+                <div class="cards-grid" id="hotels-grid">
+                    <!-- Cards Loaded from Database -->
+                </div>
+            </section>
+
+            <!-- ================= VIEW 5: TOURIST ATTRACTIONS ================= -->
+            <section class="view-section" id="attractions">
+                <div class="cards-grid" id="attractions-grid">
+                    <!-- Cards Loaded from Database -->
+                </div>
+            </section>
+
+            <!-- ================= VIEW 6: EXPENSE TRACKER ================= -->
+            <section class="view-section" id="expense">
+                <div class="expense-layout">
+                    <div>
+                        <!-- Gauge circular block -->
+                        <div class="glass-panel section-card progress-gauge">
+                            <h2 class="section-title" style="margin-bottom:20px;">Budget Utilization</h2>
+                            <div class="svg-container">
+                                <svg width="180" height="180" viewBox="0 0 180 180">
+                                    <circle class="gauge-circle-bg" cx="90" cy="90" r="70"></circle>
+                                    <circle class="gauge-circle" id="gauge-circle" cx="90" cy="90" r="70" stroke-dasharray="440" stroke-dashoffset="110"></circle>
+                                </svg>
+                                <div class="gauge-text">
+                                    <div class="gauge-percentage" id="gauge-percentage">73%</div>
+                                    <div class="gauge-label">Spent</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-around; width:100%; margin-top:24px; text-align:center;">
+                                <div>
+                                    <div style="font-size:12px; color:var(--text-muted);">Allocated</div>
+                                    <div style="font-weight:700;" id="exp-budget-value">₹25,000</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:12px; color:var(--text-muted);">Spent</div>
+                                    <div style="font-weight:700; color:var(--danger);" id="exp-spent-value">₹18,300</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:12px; color:var(--text-muted);">Remaining</div>
+                                    <div style="font-weight:700; color:var(--success);" id="exp-remaining-value">₹6,700</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bar chart by categories -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="margin-bottom: 16px;">Category-wise Breakdown</h2>
+                            <div class="chart-container" id="expense-bar-chart">
+                                <!-- SVGs injected -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Add Expense Form -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="margin-bottom: 20px;">Add New Expense</h2>
+                            <form id="add-expense-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="exp-desc">Description</label>
+                                    <input type="text" class="form-control" id="exp-desc" placeholder="e.g. Taxi fare, Dinner at cafe" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="exp-amount">Amount (₹)</label>
+                                        <input type="number" class="form-control" id="exp-amount" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="exp-cat">Category</label>
+                                        <select class="form-control" id="exp-cat">
+                                            <option value="Hotel">Hotel</option>
+                                            <option value="Food">Food</option>
+                                            <option value="Transport">Transport</option>
+                                            <option value="Shopping">Shopping</option>
+                                            <option value="Activities">Activities</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="exp-date">Expense Date</label>
+                                    <input type="date" class="form-control" id="exp-date" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Log Transaction</button>
+                            </form>
+                        </div>
+
+                        <!-- Logs list -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title">Detailed Ledger</h2>
+                            <div class="expense-list" id="expense-logs">
+                                <!-- List loaded from app state -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 7: TRAVEL JOURNAL ================= -->
+            <section class="view-section" id="journal">
+                <div class="sections-grid">
+                    <div>
+                        <!-- Memories Board -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title">Visual Journal Wall</h2>
+                            <div class="photo-wall" id="journal-photo-wall">
+                                <!-- Images injected -->
+                            </div>
+                        </div>
+
+                        <!-- Notes list -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="margin-bottom:16px;">Written Memories</h2>
+                            <div id="journal-notes-logs">
+                                <!-- Text memories injected -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Add memory form -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="margin-bottom:20px;">Record a Memory</h2>
+                            <form id="add-journal-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="jou-notes">Write down your experience...</label>
+                                    <textarea class="form-control" id="jou-notes" rows="4" placeholder="How was your day? Highlight special moments..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="jou-rating">Destination Rating</label>
+                                    <select class="form-control" id="jou-rating">
+                                        <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+                                        <option value="4">⭐⭐⭐⭐ Great (4/5)</option>
+                                        <option value="3">⭐⭐⭐ Good (3/5)</option>
+                                        <option value="2">⭐⭐ Fair (2/5)</option>
+                                        <option value="1">⭐ Poor (1/5)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="jou-photo">Photo URL (Optional)</label>
+                                    <input type="text" class="form-control" id="jou-photo" placeholder="Provide link to an image">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Post to Journal</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 8: SAVED FAVORITES ================= -->
+            <section class="view-section" id="favorites">
+                <div class="glass-panel section-card">
+                    <h2 class="section-title" style="margin-bottom: 20px;">My Saved Accommodations & Attractions</h2>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;" id="favorites-container">
+                        <!-- Loaded from app.js state -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 9: ADMIN CONSOLE ================= -->
+            <section class="view-section" id="admin">
+                <div class="sections-grid">
+                    <div>
+                        <!-- Destination Management -->
+                        <div class="glass-panel section-card">
+                            <div class="section-header">
+                                <h2 class="section-title">Manage Indian Destinations</h2>
+                            </div>
+                            
+                            <div class="data-table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>City</th>
+                                            <th>State</th>
+                                            <th>Avg Cost/Day</th>
+                                            <th>Hotels</th>
+                                            <th>Attractions</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-dest-table-body">
+                                        <!-- Loaded from Db -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="admin-reports-summary">
+                            <!-- Reports charts loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Add destination database form -->
+                        <div class="glass-panel section-card">
+                            <h2 class="section-title" style="margin-bottom: 20px;">Add/Update Destination</h2>
+                            <form id="admin-add-dest-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-dest-name">Destination City Name</label>
+                                    <input type="text" class="form-control" id="adm-dest-name" placeholder="e.g. Ooty" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-dest-state">Indian State</label>
+                                    <input type="text" class="form-control" id="adm-dest-state" placeholder="e.g. Tamil Nadu" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-dest-cost">Average Daily Cost (₹)</label>
+                                    <input type="number" class="form-control" id="adm-dest-cost" value="3500" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-dest-desc">Short Description</label>
+                                    <textarea class="form-control" id="adm-dest-desc" rows="3" placeholder="Describe the tourist beauty..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 10px;">Commit to Database</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
